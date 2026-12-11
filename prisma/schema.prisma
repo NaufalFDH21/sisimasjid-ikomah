@@ -1,0 +1,163 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String   @id @default(uuid())
+  alias               String   @unique
+  displayName         String?
+  passwordHash        String
+  role                String   // JAMAAH | USTADZ | SOSIAL_DKM | TAKMIR | ADMIN_IT
+  status              String   @default("ACTIVE") // ACTIVE | PENDING_ACTIVATION
+  mustChangePassword  Boolean  @default(false)
+  publicKeyJwk        String?
+  encryptedPrivateKey String?
+  createdAt           DateTime @default(now())
+
+  sentConsultations     Consultation[]     @relation("ConsultationSender")
+  receivedConsultations Consultation[]     @relation("ConsultationUstadz")
+  authoredConsultations Consultation[]     @relation("ConsultationAuthor")
+  submittedAssistance   SocialAssistance[] @relation("AssistanceApplicant")
+  assignedAssistance    SocialAssistance[] @relation("AssistanceDkm")
+
+  @@map("users")
+}
+
+model Kajian {
+  id               String   @id @default(uuid())
+  title            String
+  speaker          String
+  schedule         String
+  location         String
+  category         String   @default("Kajian Pekanan")
+  participantCount Int      @default(0)
+  createdAt        DateTime @default(now())
+
+  registrations KajianRegistration[]
+
+  @@map("kajians")
+}
+
+model KajianRegistration {
+  id              String   @id @default(uuid())
+  kajianId        String
+  userPseudonymId String
+  createdAt       DateTime @default(now())
+
+  kajian Kajian @relation(fields: [kajianId], references: [id], onDelete: Cascade)
+
+  @@unique([kajianId, userPseudonymId])
+  @@index([userPseudonymId])
+  @@map("kajian_registrations")
+}
+
+model Consultation {
+  id                  String   @id @default(uuid())
+  senderId            String
+  ustadzId            String
+  authorId            String
+  parentId            String?
+  ciphertext          String
+  iv                  String
+  wrappedKeyForSender String
+  wrappedKeyForUstadz String
+  createdAt           DateTime @default(now())
+
+  sender  User           @relation("ConsultationSender", fields: [senderId], references: [id], onDelete: Cascade)
+  ustadz  User           @relation("ConsultationUstadz", fields: [ustadzId], references: [id], onDelete: Cascade)
+  author  User           @relation("ConsultationAuthor", fields: [authorId], references: [id], onDelete: Cascade)
+  parent  Consultation?  @relation("ConsultationReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies Consultation[] @relation("ConsultationReplies")
+
+  @@index([senderId])
+  @@index([ustadzId])
+  @@index([parentId])
+  @@map("consultations")
+}
+
+model SocialAssistance {
+  id                     String   @id @default(uuid())
+  applicantId            String
+  assignedDkmId          String
+  ciphertext             String
+  iv                     String
+  wrappedKeyForApplicant String
+  wrappedKeyForDkm       String
+  status                 String   @default("SUBMITTED") // SUBMITTED | UNDER_REVIEW | APPROVED | NEEDS_INFO
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  applicant   User @relation("AssistanceApplicant", fields: [applicantId], references: [id], onDelete: Cascade)
+  assignedDkm User @relation("AssistanceDkm", fields: [assignedDkmId], references: [id], onDelete: Cascade)
+
+  @@index([applicantId])
+  @@index([assignedDkmId])
+  @@map("social_assistances")
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  sequence     Int      @unique
+  targetUserId String?
+  actorId      String
+  actorRole    String
+  actorAlias   String
+  action       String
+  resourceType String
+  resourceId   String
+  detail       String?
+  timestamp    DateTime @default(now())
+  prevHash     String
+  entryHash    String
+
+  @@index([targetUserId])
+  @@index([action])
+  @@map("audit_logs")
+}
+
+model KasTransaction {
+  id             String   @id @default(uuid())
+  type           String   // INCOME | EXPENSE
+  category       String
+  amount         Int
+  donorPseudonym String
+  description    String
+  occurredAt     DateTime
+  createdAt      DateTime @default(now())
+
+  @@map("kas_transactions")
+}
+
+model PrayerSchedule {
+  id           String   @id @default(uuid())
+  prayerName   String   @unique
+  sortOrder    Int
+  timeLabel    String
+  iqomahOffset String
+  imamName     String
+  updatedAt    DateTime @updatedAt
+
+  @@map("prayer_schedules")
+}
+
+model Article {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  category    String
+  excerpt     String
+  content     String
+  authorLabel String
+  publishedAt DateTime @default(now())
+  isPublished Boolean  @default(true)
+  createdById String
+
+  @@index([category])
+  @@index([isPublished, publishedAt])
+  @@map("articles")
+}

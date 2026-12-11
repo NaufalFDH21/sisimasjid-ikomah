@@ -1,0 +1,42 @@
+{
+  "name": "sisimasjid",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SisiMasjid (Sistem Informasi Masjid) — Masjid Iqomah UIN Sunan Gunung Djati Bandung Berbasis Digital Amanah & Privacy-First",
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx prisma/seed.ts",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts",
+    "test:security": "tsx scripts/test-security.ts",
+    "benchmark:crypto": "tsx scripts/benchmark-crypto.ts"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "jose": "^5.9.6",
+    "lucide-react": "^0.475.0",
+    "next": "^16.5.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "prisma": "6.19.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

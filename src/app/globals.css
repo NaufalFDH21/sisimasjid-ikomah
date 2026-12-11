@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@source "../";
+
+@layer base {
+  :root {
+    --emerald-primary: #064e3b;
+    --emerald-secondary: #047857;
+    --amber-accent: #d97706;
+    --surface-bg: #f8fafc;
+    --surface-card: #ffffff;
+  }
+
+  html {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f3f7f4;
+    color: #0f172a;
+    scroll-padding-top: 6rem;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+      "Liberation Mono", "Courier New", monospace;
+  }
+}
+
+.masjid-page-canvas {
+  background-color: #f3f7f4;
+  background-image: radial-gradient(
+      ellipse 80% 50% at 15% -10%,
+      rgba(16, 185, 129, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 65% 45% at 88% 0%,
+      rgba(217, 119, 6, 0.1),
+      transparent 65%
+    ),
+    linear-gradient(180deg, #eef6f1 0%, #f5f8f6 42%, #f8fafc 100%);
+}
+
+.islamic-lattice {
+  background-image: linear-gradient(
+      30deg,
+      rgba(6, 78, 59, 0.032) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(6, 78, 59, 0.032) 87.5%,
+      rgba(6, 78, 59, 0.032)
+    ),
+    linear-gradient(
+      150deg,
+      rgba(6, 78, 59, 0.032) 12%,
+      transparent 12.5%,
+      transparent 87%,
+      rgba(6, 78, 59, 0.032) 87.5%,
+      rgba(6, 78, 59, 0.032)
+    ),
+    linear-gradient(
+      60deg,
+      rgba(217, 119, 6, 0.025) 25%,
+      transparent 25.5%,
+      transparent 75%,
+      rgba(217, 119, 6, 0.025) 75%,
+      rgba(217, 119, 6, 0.025)
+    );
+  background-size: 48px 84px;
+  background-position: 0 0, 0 0, 24px 42px;
+}
+
+.masjid-fade-mask {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 100%
+  );
+}
+
+.islamic-pattern {
+  background-image: radial-gradient(
+      circle at 18px 18px,
+      rgba(217, 119, 6, 0.14) 1.5px,
+      transparent 0
+    ),
+    radial-gradient(
+      circle at 0px 0px,
+      rgba(255, 255, 255, 0.08) 1.5px,
+      transparent 0
+    );
+  background-size: 36px 36px;
+}
